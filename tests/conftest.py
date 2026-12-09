@@ -1,11 +1,20 @@
 """Shared test setup."""
 
+import importlib.util
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-# Lets tests/test_tithi_data.py import tithi_data without importing Home Assistant.
-sys.path.insert(0, str(ROOT / "custom_components" / "hindu_tithi"))
+
+# Load tithi_data on its own so tests/test_tithi_data.py needs no Home Assistant.
+# (Putting the integration folder on sys.path would let its calendar.py shadow
+# the standard library's calendar module.)
+_spec = importlib.util.spec_from_file_location(
+    "tithi_data", ROOT / "custom_components" / "hindu_tithi" / "tithi_data.py"
+)
+_module = importlib.util.module_from_spec(_spec)
+sys.modules["tithi_data"] = _module
+_spec.loader.exec_module(_module)
 
 
 if sys.platform == "win32":
