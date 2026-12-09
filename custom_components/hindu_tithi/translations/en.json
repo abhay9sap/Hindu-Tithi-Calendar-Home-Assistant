@@ -1,0 +1,69 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Hindu Tithi Calendar",
+        "description": "Tithis are calculated for your Home Assistant home location and time zone. Choose which tithis get an observance sensor, and how to pick the day when a tithi is not present at exactly one sunrise.",
+        "data": {
+          "tracked_tithis": "Tithis to track",
+          "kshaya_rule": "Tithi present at no sunrise (kshaya)",
+          "vriddhi_rule": "Tithi present at two sunrises (vriddhi)",
+          "day_measure": "How to measure \"most of the day\""
+        },
+        "data_description": {
+          "tracked_tithis": "Each gets an on/off sensor for its observance day and appears in the Observances calendar.",
+          "kshaya_rule": "Happens when a tithi starts after one sunrise and ends before the next.",
+          "vriddhi_rule": "Happens when a tithi starts before one sunrise and ends after the next.",
+          "day_measure": "Used by the \"covers most of the day\" choices above."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Hindu Tithi Calendar is already set up. Use Configure to change its settings."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Hindu Tithi Calendar settings",
+        "description": "A tithi present at exactly one sunrise is always observed on that day. These settings decide the other cases.",
+        "data": {
+          "tracked_tithis": "Tithis to track",
+          "kshaya_rule": "Tithi present at no sunrise (kshaya)",
+          "vriddhi_rule": "Tithi present at two sunrises (vriddhi)",
+          "day_measure": "How to measure \"most of the day\""
+        },
+        "data_description": {
+          "tracked_tithis": "Each gets an on/off sensor for its observance day and appears in the Observances calendar.",
+          "kshaya_rule": "Happens when a tithi starts after one sunrise and ends before the next.",
+          "vriddhi_rule": "Happens when a tithi starts before one sunrise and ends after the next.",
+          "day_measure": "Used by the \"covers most of the day\" choices above."
+        }
+      }
+    }
+  },
+  "selector": {
+    "kshaya_rule": {
+      "options": {
+        "most_of_day": "Day on which it covers most of the day",
+        "start_day": "Day on which it begins",
+        "end_day": "Day on which it ends",
+        "skip": "Don't observe it that month"
+      }
+    },
+    "vriddhi_rule": {
+      "options": {
+        "most_of_day": "Day on which it covers most of the day",
+        "first_day": "First of the two days",
+        "second_day": "Second of the two days",
+        "both_days": "Both days"
+      }
+    },
+    "day_measure": {
+      "options": {
+        "civil": "Whole day, midnight to midnight",
+        "daylight": "Daytime only, sunrise to sunset"
+      }
+    }
+  }
+}
