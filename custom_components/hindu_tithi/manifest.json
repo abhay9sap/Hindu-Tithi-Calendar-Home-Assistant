@@ -1,6 +1,7 @@
 {
   "domain": "hindu_tithi",
   "name": "Hindu Tithi Calendar",
+  "categories": ["productivity_information.calendars_todos"],
   "codeowners": ["@abhay9sap"],
   "config_flow": true,
   "documentation": "https://github.com/abhay9sap/Hindu-Tithi-Calendar-Home-Assistant",
