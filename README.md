@@ -118,6 +118,8 @@ The tithi data is exported from a SQLite database produced by a separate Skyfiel
 python tools/export_db.py path/to/hindu_lunar_calender.db
 ```
 
+The integration's icon in `custom_components/hindu_tithi/brand/` is drawn by `python tools/make_brand_icons.py`. It needs Pillow.
+
 Run the tests:
 
 ```bash
