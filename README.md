@@ -32,9 +32,20 @@ A tithi lasts about 20 to 27 hours, so it doesn't line up with calendar days.
   - the second day
   - both days
 
-"Covers most of the day" can be measured over the whole day (midnight to midnight, the default) or over daytime only (sunrise to sunset).
-
 For example, Amavasya on 9 Feb 2024 ran from 08:02 to 04:29 the next morning (Tirupati time), so it was present at no sunrise. It covered 16 hours of the 9th and 4½ hours of the 10th, so with the default rule it is observed on the 9th.
+
+### How "most of the day" is measured
+
+The **How to measure "most of the day"** setting decides how the "covers most of the day" choices above count each day's share of the tithi:
+
+| Option | Counts | Choose it if |
+|---|---|---|
+| **Whole day, midnight to midnight** (default) | Every hour the tithi covers on that calendar day, day or night | You think of a day as a calendar date |
+| **Daytime only, sunrise to sunset** | Only the hours of daylight the tithi covers | Your tradition counts only daylight, when rituals are performed |
+
+The setting is used only when a tithi is present at no sunrise or at two sunrises, and one of those rules is set to "Day on which it covers most of the day". A tithi present at exactly one sunrise is always observed on that day, whatever this setting says.
+
+**In practice, both options almost always pick the same day.** A tithi lasts 20 to 27 hours. One present at no sunrise must therefore start within a few hours after a sunrise, so most of it falls on that first day by either measure. One present at two sunrises covers all of the first day's daylight and only the early hours of the second. We checked every Amavasya and Shukla Dwadasi from 2023 to 2040 for Tirupati, and the two options never disagreed. They can differ only in unusual cases near the polar circles, where the sun barely rises or sets. If you're unsure, keep the default.
 
 The binary sensors show which rule applied in their `rule` attribute (`udaya`, `kshaya` or `vriddhi`), along with the tithi's start and end times and the `next_date` it will be observed.
 
