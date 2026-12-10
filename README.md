@@ -6,13 +6,13 @@ Everything is computed locally. No internet access or extra Python packages are 
 
 ## What you get
 
-| Entity | What it shows |
-|---|---|
-| `sensor.hindu_calendar_tithi` | The tithi right now, e.g. `Shukla Dwadasi`. Changes at the exact moment the tithi changes. |
-| `sensor.hindu_calendar_udaya_tithi` | The tithi at today's sunrise at your location. Changes at midnight. |
+| Entity                                 | What it shows                                                                                 |
+| -------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `sensor.hindu_calendar_tithi`          | The tithi right now, e.g. `Shukla Dwadasi`. Changes at the exact moment the tithi changes.    |
+| `sensor.hindu_calendar_udaya_tithi`    | The tithi at today's sunrise at your location. Changes at midnight.                           |
 | `binary_sensor.hindu_calendar_<tithi>` | One per tracked tithi. **On for the whole day the tithi is observed**, using the rules below. |
-| `calendar.hindu_calendar_tithis` | Every tithi with its exact start and end time. |
-| `calendar.hindu_calendar_observances` | An all-day event on each observance day of your tracked tithis. |
+| `calendar.hindu_calendar_tithis`       | Every tithi with its exact start and end time.                                                |
+| `calendar.hindu_calendar_observances`  | An all-day event on each observance day of your tracked tithis.                               |
 
 Tithi names: Shukla Pratipada … Shukla Chaturdashi, Purnima, Krishna Pratipada … Krishna Chaturdashi, Amavasya.
 
@@ -41,11 +41,13 @@ The binary sensors show which rule applied in their `rule` attribute (`udaya`, `
 ## Installation
 
 ### HACS (recommended)
+
 1. In HACS, open the menu (⋮) and choose **Custom repositories**.
 2. Add `https://github.com/abhay9sap/Hindu-Tithi-Calendar-Home-Assistant` with type **Integration**.
 3. Install **Hindu Tithi Calendar** and restart Home Assistant.
 
 ### Manual
+
 Copy `custom_components/hindu_tithi` into your Home Assistant `config/custom_components/` folder and restart.
 
 ## Setup
@@ -88,7 +90,7 @@ triggers:
   - trigger: calendar
     event: start
     entity_id: calendar.hindu_calendar_observances
-    offset: "-04:00:00"   # 20:00 the evening before
+    offset: "-04:00:00" # 20:00 the evening before
 actions:
   - action: notify.notify
     data:
@@ -112,21 +114,4 @@ The bundled data covers **May 2023 to December 2040**. Outside that range the se
 
 ## Development
 
-The tithi data is exported from a SQLite database produced by a separate Skyfield-based calculator:
-
-```bash
-python tools/export_db.py path/to/hindu_lunar_calender.db
-```
-
-The integration's icon in `custom_components/hindu_tithi/brand/` is drawn by `python tools/make_brand_icons.py`. It needs Pillow.
-
-Run the tests:
-
-```bash
-pip install -r requirements_test.txt
-pytest
-```
-
-The tests that compare against the database run only when `hindu_lunar_calender.db` is in the repository root. Home Assistant doesn't support Windows, so to run the tests there, first run `python tools/windows_test_stubs.py` inside your test virtual environment.
-
-`custom_components/hindu_tithi/tithi_data.py` holds all the tithi and observance logic and has no Home Assistant imports. The other modules wire it into Home Assistant.
+The Tithi Calculator was created by me and used Claude to make the HA Integration.
